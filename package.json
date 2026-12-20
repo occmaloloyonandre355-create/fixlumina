@@ -1,0 +1,23 @@
+{
+  "name": "fixlumina",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "FixLumina community concern reporting: React (Vite) frontend + Node serverless API on Vercel",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev:api": "node scripts/dev-server.js",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend install && npm --prefix frontend run build",
+    "db:setup": "node scripts/setup-db.js",
+    "test:api": "node scripts/api-test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "busboy": "^1.6.0",
+    "jose": "^6.3.1",
+    "pg": "^8.23.1"
+  }
+}

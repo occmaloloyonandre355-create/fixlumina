@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FixLumina Logout Test</title>
+</head>
+<body>
+
+    <h2>Test Logout API</h2>
+
+    <button id="logoutButton">Logout</button>
+
+    <pre id="result"></pre>
+
+    <script>
+        document.getElementById('logoutButton').addEventListener('click', async () => {
+            try {
+                const apiUrl = new URL('../api/logout.php', window.location.href);
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    credentials: 'same-origin'
+                });
+
+                const result = await response.json();
+
+                document.getElementById('result').textContent =
+                    'HTTP Status: ' + response.status + '\n' +
+                    JSON.stringify(result, null, 2);
+
+            } catch (error) {
+                document.getElementById('result').textContent =
+                    'Error: ' + error.message;
+            }
+        });
+    </script>
+
+</body>
+</html>

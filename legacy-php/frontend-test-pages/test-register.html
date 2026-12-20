@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FixLumina Registration Test</title>
+</head>
+<body>
+
+    <h2>Test Registration API</h2>
+
+    <form id="registerForm">
+        <input id="full_name" placeholder="Full name" required>
+        <br><br>
+
+        <input id="email" type="email" placeholder="Email" required>
+        <br><br>
+
+        <input id="password" type="password" placeholder="Password" required minlength="8">
+        <br><br>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <pre id="result"></pre>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const data = {
+                full_name: document.getElementById('full_name').value,
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value
+            };
+
+            try {
+                const apiUrl = new URL('../api/register.php', window.location.href);
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const responseText = await response.text();
+
+                let result;
+
+                try {
+                    result = JSON.parse(responseText);
+                } catch {
+                    throw new Error(
+                        'Invalid JSON response. HTTP status: ' +
+                        response.status + '. Response: ' +
+                        responseText.substring(0, 300)
+                    );
+                }
+
+                document.getElementById('result').textContent =
+                    'HTTP Status: ' + response.status + '\n' +
+                    JSON.stringify(result, null, 2);
+
+            } catch (error) {
+                document.getElementById('result').textContent = error.message;
+            }
+        });
+    </script>
+
+</body>
+</html>

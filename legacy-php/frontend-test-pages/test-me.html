@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FixLumina Session Test</title>
+</head>
+<body>
+
+    <h2>Test Login Session</h2>
+
+    <button id="checkSession">Check My Session</button>
+
+    <pre id="result"></pre>
+
+    <script>
+        document.getElementById('checkSession').addEventListener('click', async () => {
+            try {
+                const apiUrl = new URL('../api/me.php', window.location.href);
+
+                const response = await fetch(apiUrl, {
+                    method: 'GET',
+                    credentials: 'same-origin'
+                });
+
+                const result = await response.json();
+
+                document.getElementById('result').textContent =
+                    'HTTP Status: ' + response.status + '\n' +
+                    JSON.stringify(result, null, 2);
+
+            } catch (error) {
+                document.getElementById('result').textContent =
+                    'Error: ' + error.message;
+            }
+        });
+    </script>
+
+</body>
+</html>
