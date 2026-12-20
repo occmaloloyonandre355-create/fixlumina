@@ -5,7 +5,7 @@
   "type": "module",
   "description": "FixLumina community concern reporting: React (Vite) frontend + Node serverless API on Vercel",
   "engines": {
-    "node": ">=20"
+    "node": "22.x"
   },
   "scripts": {
     "dev:api": "node scripts/dev-server.js",

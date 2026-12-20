@@ -5,16 +5,45 @@
   "buildCommand": "npm --prefix frontend run build",
   "outputDirectory": "frontend/dist",
   "functions": {
-    "api/*.js": { "maxDuration": 15 }
+    "api/*.js": {
+      "maxDuration": 15
+    }
   },
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/login",
+      "destination": "/api/auth?op=login"
+    },
+    {
+      "source": "/api/logout",
+      "destination": "/api/auth?op=logout"
+    },
+    {
+      "source": "/api/me",
+      "destination": "/api/auth?op=me"
+    },
+    {
+      "source": "/api/register",
+      "destination": "/api/auth?op=register"
     }
   ]
 }
